@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
 namespace ConsoleApp2
 {
@@ -24,37 +19,48 @@ namespace ConsoleApp2
 		{
 			get { return name; }
 			set { name = value; }
-		}
+		}	
 		public int cvv
 		{
 			get { return CVV; }
-			set { CVV = value;  }
+			set { CVV = value;}
 		}
 
-		public void Pay(int price)
+		public void Pay(int price, string person)
 		{
-			if (cardBalance - price >= 0)
+			if (person == name)
 			{
-				cardBalance -= price;
-				Console.WriteLine($"Покупка прошла успешно! Текущий баланс карты {cardBalance} рублей");
+				if (cardBalance - price >= 0)
+				{
+					cardBalance -= price;
+					Console.WriteLine($"Покупка прошла успешно! Текущий баланс карты {cardBalance} рублей");
+				}
+				else
+				{
+					Console.WriteLine("Недостаточно средств");
+				}
 			} else
 			{
-				Console.WriteLine($"Недостаточно средств");
+				Console.WriteLine("Имя покупателя не совпадает с именем держателя карты");
 			}
 		}
 
-		 public void addMoney(int money)
+		 public void addMoney(int money, int cardnum, int c)
 		{
-			cardBalance += money;
-			Console.WriteLine($"Пополнение прошло успешно! Сейчас на карте {cardBalance} рублей");
-
+			if (cardnum == Card && c == cvv)
+			{
+				cardBalance += money;
+				Console.WriteLine($"Пополнение прошло успешно! Сейчас на карте {cardBalance} рублей");
+			} else
+			{
+				Console.WriteLine("Ошибка! Неверный номер карты или CVV");
+			}
 		}
+		
 
 		public void availableMoney()
 		{
 			Console.WriteLine($"Текущий баланс карты {cardBalance} рублей");
 		}
-
-
 	}
 }

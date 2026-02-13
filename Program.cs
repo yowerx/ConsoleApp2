@@ -10,7 +10,6 @@ CreditCard MaySmith = new CreditCard()
 	creditLimit = 1000
 };
 
-
 Console.WriteLine($"Ваше имя {MaySmith.Name} ");
 Console.WriteLine($"Ваш номер карты {MaySmith.Card} ");
 Console.WriteLine($"CVV {MaySmith.cvv} ");
@@ -18,8 +17,8 @@ Console.WriteLine($"Период действия {MaySmith.validityPeriod} ");
 Console.WriteLine($"Баланс карты {MaySmith.cardBalance} ");
 Console.WriteLine($"Лимит кредита {MaySmith.creditLimit} ");
 
-Console.WriteLine($"------------------------------------------ ");
+Console.WriteLine("------------------------------------------ ");
 
-MaySmith.Pay(4567);
-MaySmith.addMoney(24141);
+MaySmith.Pay(4567, "May Smittth");
+MaySmith.addMoney(24141, 124124241, 555);
 MaySmith.availableMoney();
