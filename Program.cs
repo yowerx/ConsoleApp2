@@ -1,24 +1,17 @@
 ﻿using ConsoleApp2;
+using Laba2_Variant14;
+using System;
 
-CreditCard MaySmith = new CreditCard()
+IPayable[] payments = new IPayable[]
 {
-	Card = 1241242412,
-	Name = "May Smith",
-	cvv = 555,
-	validityPeriod = 10202026,
-	cardBalance = 10000,
-	creditLimit = 1000
+	 new CreditCard("Кредитная карта", "1234567890123456", "123"),
+	 new DigitalWallet("Виртуальный кошелёк", "+79991234567"),
+	 new BankTransfer("Банковский перевод", "044525225", "40817810000000000001")
 };
 
-Console.WriteLine($"Ваше имя {MaySmith.Name} ");
-Console.WriteLine($"Ваш номер карты {MaySmith.Card} ");
-Console.WriteLine($"CVV {MaySmith.cvv} ");
-Console.WriteLine($"Период действия {MaySmith.validityPeriod} ");
-Console.WriteLine($"Баланс карты {MaySmith.cardBalance} ");
-Console.WriteLine($"Лимит кредита {MaySmith.creditLimit} ");
-
-Console.WriteLine("------------------------------------------ ");
-
-MaySmith.Pay(4567, "May Smittth");
-MaySmith.addMoney(24141, 124124241, 555);
-MaySmith.availableMoney();
+Console.WriteLine("\nОбработка платежей через массив IPayable[]");
+foreach (IPayable payment in payments)
+{
+	payment.ProcessPayment(1500.50m);
+	Console.WriteLine();
+}
