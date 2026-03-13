@@ -1,39 +1,25 @@
 ﻿using System;
 
-namespace Laba2_Variant14
+namespace Lab3_Variant13
 {
     public class BankTransfer : PaymentMethod, IPayable
     {
-        private string bik;
-        private string accountNumber;
+        public string BIC { get; set; }
+        public string AccountNumber { get; set; }
 
-        public string BIK
+        public BankTransfer(string bic, string accountNumber) : base("Банковский перевод")
         {
-            get { return bik; }
-            set { bik = value; }
-        }
-
-        public string AccountNumber
-        {
-            get { return accountNumber; }
-            set { accountNumber = value; }
-        }
-
-        public BankTransfer(string name, string bik1, string accountNumber1) : base(name)
-        {
-            bik = bik1;
-            accountNumber = accountNumber1;
+            BIC = bic;
+            AccountNumber = accountNumber;
         }
 
         public void ProcessPayment(decimal sum)
         {
-            Console.WriteLine($"Банковский перевод (БИК: {BIK}, Счет: {AccountNumber}) на сумму {sum} руб.");
-        }
-
-        public override void DisplayInfo()
-        {
-            base.DisplayInfo();
-            Console.WriteLine($"БИК: {BIK}, Счет: {AccountNumber}");
+            Console.WriteLine($"Оплата банковским переводом на сумму {sum:C}");
+            Console.WriteLine($"БИК: {BIC}");
+            Console.WriteLine($"Номер счета: {AccountNumber}");
+            Console.WriteLine("Статус: Оплата прошла успешно");
+            Console.WriteLine();
         }
     }
 }

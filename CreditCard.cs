@@ -1,39 +1,25 @@
 ﻿using System;
 
-namespace Laba2_Variant14
+namespace Lab3_Variant13
 {
-	public class CreditCard : PaymentMethod, IPayable
-	{
-		private string cardNumber;
-		private string cvv;
+    public class CreditCard : PaymentMethod, IPayable
+    {
+        public string CardNumber { get; set; }
+        public string CVV { get; set; }
 
-		public string CardNumber
-		{
-			get { return cardNumber; }
-			set { cardNumber = value; }
-		}
+        public CreditCard(string cardNumber, string cvv) : base("Кредитная карта")
+        {
+            CardNumber = cardNumber;
+            CVV = cvv;
+        }
 
-		public string CVV
-		{
-			get { return cvv; }
-			set { cvv = value; }
-		}
-
-		public CreditCard(string name, string cardNumber1, string cvv1) : base(name)
-		{
-			cardNumber = cardNumber1;
-			cvv = cvv1;
-		}
-
-		public void ProcessPayment(decimal sum)
-		{
-			Console.WriteLine($"Оплата кредитной картой {CardNumber} на сумму {sum} руб. (CVV: {CVV})");
-		}
-
-		public override void DisplayInfo()
-		{
-			base.DisplayInfo();
-			Console.WriteLine($"Номер карты: {CardNumber}, CVV: {CVV}");
-		}
-	}
+        public void ProcessPayment(decimal sum)
+        {
+            Console.WriteLine($"Оплата кредитной картой на сумму {sum:C}");
+            Console.WriteLine($"Номер карты: {CardNumber}");
+            Console.WriteLine($"CVV: {CVV}");
+            Console.WriteLine("Статус: Оплата прошла успешно");
+            Console.WriteLine();
+        }
+    }
 }

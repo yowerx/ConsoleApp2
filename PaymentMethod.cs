@@ -1,24 +1,14 @@
 ﻿using System;
 
-namespace Laba2_Variant14
+namespace Lab3_Variant13
 {
-    public class PaymentMethod
+    public abstract class PaymentMethod
     {
-        private string name;
-        public string Name
-        {
-            get { return name; }
-            set { name = value; }
-        }
+        public string Name { get; set; }
 
-        public PaymentMethod(string name1)
+        public PaymentMethod(string name)
         {
-            name = name1;
-        }
-
-        public virtual void DisplayInfo()
-        {
-            Console.WriteLine($"Способ оплаты: {Name}");
+            Name = name;
         }
     }
 }

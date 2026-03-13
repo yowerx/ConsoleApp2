@@ -1,17 +1,41 @@
-﻿using ConsoleApp2;
-using Laba2_Variant14;
-using System;
+﻿using System;
 
-IPayable[] payments = new IPayable[]
+namespace Lab3_Variant13
 {
-	 new CreditCard("Кредитная карта", "1234567890123456", "123"),
-	 new DigitalWallet("Виртуальный кошелёк", "+79991234567"),
-	 new BankTransfer("Банковский перевод", "044525225", "40817810000000000001")
-};
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            PaymentProcessor<CreditCard> cardProcessor = new PaymentProcessor<CreditCard>();
 
-Console.WriteLine("\nОбработка платежей через массив IPayable[]");
-foreach (IPayable payment in payments)
-{
-	payment.ProcessPayment(1500.50m);
-	Console.WriteLine();
+            cardProcessor.AddPaymentMethod(new CreditCard("1234567890123456", "123"));
+            cardProcessor.AddPaymentMethod(new CreditCard("9876543210987654", "456"));
+
+            cardProcessor.PrintPaymentMethods();
+
+
+            var foundCard = cardProcessor.FindByName("Кредитная карта");
+            if (foundCard != null)
+            {
+                Console.WriteLine($"Найден метод оплаты: {foundCard.Name}");
+                Console.WriteLine($"Номер карты: {foundCard.CardNumber}");
+                Console.WriteLine();
+            }
+
+            PaymentMethod[] methods = new PaymentMethod[]
+            {
+                new CreditCard("1111222233334444", "789"),
+                new DigitalWallet("+7-999-123-45-67"),
+                new BankTransfer("044525225", "40817810987654321012")
+            };
+
+            foreach (var method in methods)
+            {
+                if (method is IPayable payable)
+                {
+                    payable.ProcessPayment(2500.75m);
+                }
+            }
+        }
+    }
 }

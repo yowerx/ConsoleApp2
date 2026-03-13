@@ -1,4 +1,4 @@
-﻿namespace Laba2_Variant14
+﻿namespace Lab3_Variant13
 {
     public interface IPayable
     {

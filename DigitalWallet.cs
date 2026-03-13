@@ -1,31 +1,22 @@
 ﻿using System;
 
-namespace Laba2_Variant14
+namespace Lab3_Variant13
 {
     public class DigitalWallet : PaymentMethod, IPayable
     {
-        private string phoneNumber;
+        public string PhoneNumber { get; set; }
 
-        public string PhoneNumber
+        public DigitalWallet(string phoneNumber) : base("Электронный кошелек")
         {
-            get { return phoneNumber; }
-            set { phoneNumber = value; }
-        }
-
-        public DigitalWallet(string name, string phoneNumber1) : base(name)
-        {
-            phoneNumber = phoneNumber1;
+            PhoneNumber = phoneNumber;
         }
 
         public void ProcessPayment(decimal sum)
         {
-            Console.WriteLine($"Оплата с цифрового кошелька (телефон: {PhoneNumber}) на сумму {sum} руб.");
-        }
-
-        public override void DisplayInfo()
-        {
-            base.DisplayInfo();
+            Console.WriteLine($"Оплата с электронного кошелька на сумму {sum:C}");
             Console.WriteLine($"Номер телефона: {PhoneNumber}");
+            Console.WriteLine("Статус: Оплата прошла успешно");
+            Console.WriteLine();
         }
     }
 }
