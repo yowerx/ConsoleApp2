@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Laba13Simple
+namespace Lab3_Variant13
 {
     public abstract class PaymentMethod
     {
@@ -10,25 +10,5 @@ namespace Laba13Simple
         {
             Name = name;
         }
-
-        public virtual void ShowInfo()
-        {
-            Console.WriteLine($"Способ оплаты: {Name}");
-        }
-
-        public static bool operator ==(PaymentMethod a, PaymentMethod b)
-        {
-            if (ReferenceEquals(a, null) && ReferenceEquals(b, null))
-                return true;
-            if (ReferenceEquals(a, null) || ReferenceEquals(b, null))
-                return false;
-            return a.Name == b.Name;
-        }
-
-        public static bool operator !=(PaymentMethod a, PaymentMethod b)
-        {
-            return !(a == b);
-        }
-
     }
 }
