@@ -1,34 +1,38 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Lab3_Variant13
+namespace Laba13Simple
 {
-    public class PaymentProcessor<T> where T : PaymentMethod, IPayable
+    public class PaymentProcessor<T> where T : IPayable
     {
-        public List<T> paymentMethods = new List<T>();
+        public List<T> Items { get; private set; } = new List<T>();
 
-        public static int TotalPaymentMethods { get; set; }
-
-        public void AddPaymentMethod(T method)
+        public static PaymentProcessor<T> operator +(PaymentProcessor<T> processor, T item)
         {
-            paymentMethods.Add(method);
-            TotalPaymentMethods++;
-            Console.WriteLine($"Добавлен способ оплаты: {method.Name}");
+            processor.Items.Add(item);
+            return processor;
         }
 
-        public T FindByName(string name)
+        public static PaymentProcessor<T> operator -(PaymentProcessor<T> processor, T item)
         {
-            return paymentMethods.Find(m => m.Name == name);
+            processor.Items.Remove(item);
+            return processor;
         }
 
-        public void PrintPaymentMethods()
+        public void PayAll(decimal amount)
         {
-            Console.WriteLine("\n Список всех способов оплаты");
-            foreach (var method in paymentMethods)
+            foreach (var item in Items)
+                item.Pay(amount);
+        }
+
+        public void ShowAll()
+        {
+            Console.WriteLine($"Всего способов: {Items.Count}");
+            foreach (var item in Items)
             {
-                Console.WriteLine($"- {method.Name}");
+                if (item is PaymentMethod pm)
+                    pm.ShowInfo();
             }
-            Console.WriteLine($"Всего способов оплаты: {TotalPaymentMethods}\n");
         }
     }
 }
