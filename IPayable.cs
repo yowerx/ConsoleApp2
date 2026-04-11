@@ -1,7 +1,7 @@
-﻿namespace Lab3_Variant13
+﻿namespace Laba13Simple
 {
     public interface IPayable
     {
-        void ProcessPayment(decimal sum);
+        void Pay(decimal amount);
     }
 }
